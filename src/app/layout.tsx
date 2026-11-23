@@ -5,6 +5,7 @@ import OaiqTracker from '@/components/OaiqTracker'
 import './globals.css'
 
 const OAI_PIXEL_ID = process.env.NEXT_PUBLIC_OAI_PIXEL_ID || ''
+const CLARITY_ID   = process.env.NEXT_PUBLIC_CLARITY_ID || ''
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://velacoldbrew.com'),
@@ -42,6 +43,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="th">
       <body>
+        {/* แถบประกาศบนสุด — ส่งฟรีทุกออเดอร์ (โชว์ทุกหน้า) */}
+        <div style={{ background: '#3D1F0F', color: '#EDE8DF', textAlign: 'center',
+          fontSize: 13, fontWeight: 800, padding: '6px 12px', letterSpacing: '.02em' }}>
+          🚚 ส่งฟรีทุกออเดอร์ทั่วประเทศ
+        </div>
+
         {/* Organization/WebSite JSON-LD อยู่ที่หน้าแรก (src/app/page.tsx) แล้ว — ไม่ใส่ Store ซ้ำที่นี่ กันสัญญาณ entity ชนกัน */}
 
         {/* Google Analytics 4 */}
@@ -87,6 +94,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               oaiq("init", { pixelId: "${OAI_PIXEL_ID}" });
             `}</Script>
           </>
+        )}
+
+        {/* Microsoft Clarity — โหลดเฉพาะเมื่อตั้ง NEXT_PUBLIC_CLARITY_ID แล้ว */}
+        {CLARITY_ID && (
+          <Script id="ms-clarity" strategy="afterInteractive">{`
+            (function(c,l,a,r,i,t,y){
+              c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+              t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+              y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+            })(window, document, "clarity", "script", "${CLARITY_ID}");
+          `}</Script>
         )}
 
         <AuthProvider>

@@ -102,6 +102,13 @@ function ProductCard({ product, onAdd, firstOrderDiscount }: { product: Product;
       {/* Product image — full frame */}
       <Link href={`/product/${baseSku}`} className="block">
         <div className="relative aspect-square overflow-hidden">
+          {/* ป้าย "ส่งฟรี" — มุมซ้ายบน (ทุกชิ้น ยกเว้นสินค้าหมด) */}
+          {!soldOut && (
+            <div className="absolute top-2 left-2 z-10 px-2 py-1 rounded-lg text-[11px] font-black uppercase shadow-md"
+              style={{ background: '#1A6B3C', color: '#EDE8DF', fontFamily: 'var(--font-display)' }}>
+              🚚 ส่งฟรี
+            </div>
+          )}
           {/* Tag ลูกค้าใหม่ -50% — มุมขวาล่างของรูป (โชว์เฉพาะคนมีสิทธิ์, ราคายังปกติ, ซ่อนถ้าหมด) */}
           {firstOrderDiscount && !soldOut && (
             <div className="absolute bottom-2 right-2 z-10 px-2 py-1 rounded-lg text-xs font-black uppercase shadow-md"
@@ -583,6 +590,33 @@ export default function HomeClient() {
                 </div>
               ))}
             </div>
+
+            {/* ซื้อคู่กับรสอื่น — แนะนำ 1-2 รสที่ยังไม่มีในตะกร้า */}
+            {(() => {
+              const inCart = new Set(cart.map(i => i.sku))
+              const suggest = products
+                .filter(p => !p.sku.includes('-200') && p.in_stock !== false && !inCart.has(p.sku))
+                .slice(0, 2)
+              if (!suggest.length) return null
+              return (
+                <div className="px-5 pt-3 pb-1 border-t" style={{ borderColor: '#E0D9CE' }}>
+                  <p className="text-xs font-mono mb-1.5" style={{ color: '#8C7B6E' }}>🧡 ซื้อคู่กับรสอื่น</p>
+                  {suggest.map(p => (
+                    <div key={p.sku} className="flex items-center justify-between py-1.5">
+                      <div className="min-w-0 flex-1">
+                        <p className="text-sm font-medium truncate" style={{ color: '#3D1F0F' }}>{p.name}</p>
+                        <p className="text-xs font-mono" style={{ color: '#8C7B6E' }}>฿{p.price_discounted || p.price}</p>
+                      </div>
+                      <button onClick={() => addToCart(p)}
+                        className="ml-3 px-3 py-1.5 rounded-lg text-xs font-black uppercase whitespace-nowrap transition-all active:scale-95"
+                        style={{ background: '#EDE8DF', color: '#D64B2A', border: '2px solid #D64B2A', fontFamily: 'var(--font-display)' }}>
+                        + เพิ่ม
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              )
+            })()}
 
             <div className="px-5 py-4 border-t-2" style={{ borderColor: '#E0D9CE' }}>
               <div className="flex justify-between mb-4">

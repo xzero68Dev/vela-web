@@ -188,6 +188,13 @@ export default function ProductClient({ sku }: { sku: string }) {
                 ลูกค้าใหม่ -50%
               </span>
             )}
+            {/* ป้ายส่งฟรี */}
+            {!soldOut && (
+              <span className="absolute top-2 left-2 text-xs font-black px-3 py-1 rounded-full shadow-md"
+                style={{ background: '#1A6B3C', color: '#EDE8DF', fontFamily: 'var(--font-display)' }}>
+                🚚 ส่งฟรี
+              </span>
+            )}
           </div>
 
           {/* Info */}
