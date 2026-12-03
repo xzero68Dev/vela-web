@@ -56,6 +56,21 @@ async function fetchCustomer(lineUserId: string): Promise<Customer | null> {
   return data?.customer || null
 }
 
+// รีเฟรช session token แบบปลอดภัย: ส่ง LINE ID token ไปยืนยันที่ backend → ได้ token ใหม่
+// ใช้ตอนเปิดเว็บ เพื่อให้ลูกค้าเก่ามี token ใช้ได้เสมอ (ไม่เจอ 401 เวลาโหลดที่อยู่/ประวัติ)
+async function verifyLineAndRefresh(idToken: string): Promise<Customer | null> {
+  try {
+    const res = await fetch(`${API}/auth/line-verify`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id_token: idToken }),
+    })
+    if (!res.ok) return null
+    const data = await res.json()
+    if (data.token) setAuthToken(data.token)
+    return data.customer || null
+  } catch { return null }
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user,    setUser]    = useState<Customer | null>(null)
   const [loading, setLoading] = useState(false)
@@ -130,13 +145,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     window.addEventListener('message', handleMessage)
     return () => window.removeEventListener('message', handleMessage)
   }, [])
-  // auto-login ถ้าเปิดอยู่ใน LINE browser และยังไม่ได้ login
+  // auto-login / รีเฟรช token ถ้าเปิดอยู่ในแอป LINE
+  // สำคัญ: รีเฟรช token "ทุกครั้งที่เปิด" แม้ login ไว้แล้ว (vela_user มีอยู่) — กันเคสลูกค้าเก่า
+  // ที่มี vela_user แต่ token หมด/หาย แล้วโหลดที่อยู่ไม่ได้ (401) ต้องกรอกที่อยู่ใหม่
   useEffect(() => {
     const autoLogin = async () => {
       try {
         const saved = localStorage.getItem('vela_user')
-        if (saved) return  // login แล้ว ไม่ต้องทำอะไร
-
         const liff = (await import('@line/liff')).default
 
         // รองรับทั้ง 3 LIFF ID ตามหน้าที่เปิด
@@ -149,30 +164,46 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         await liff.init({ liffId })
 
-        // เฉพาะตอนอยู่ใน LINE browser เท่านั้น
+        // เฉพาะตอนอยู่ในแอป LINE เท่านั้น (เบราว์เซอร์ปกติรีเฟรชเงียบไม่ได้ ปล่อยให้กดล็อกอินเอง)
         if (!liff.isInClient()) return
 
         if (!liff.isLoggedIn()) {
-          liff.login({ redirectUri: window.location.href })
+          if (!saved) liff.login({ redirectUri: window.location.href })   // ยังไม่เคย login เท่านั้นถึงเด้ง
           return
         }
 
-        // login แล้ว ดึงโปรไฟล์
         setLoading(true)
         const profile = await liff.getProfile()
-        let customer = await fetchCustomer(profile.userId)
-        // upsert เสมอ (แม้มีข้อมูลแล้ว) เพื่อรับ token มาเก็บทันที — กัน 401 แว้บตอนโหลดหน้า
+
+        // 1) รีเฟรช token แบบปลอดภัยด้วย LINE ID token (ยืนยันกับ LINE จริงที่ backend)
+        let customer: Customer | null = null
         try {
-          const upserted = await upsertCustomer({
+          const idToken = liff.getIDToken()
+          if (idToken) customer = await verifyLineAndRefresh(idToken)
+        } catch {}
+
+        // 2) สำรอง (เผื่อ verify ไม่ได้) — flow เดิม upsert เพื่อรับ token มาเก็บ
+        if (!customer) {
+          customer = await fetchCustomer(profile.userId)
+          try {
+            const upserted = await upsertCustomer({
+              line_user_id: profile.userId,
+              display_name: profile.displayName,
+              picture_url:  profile.pictureUrl,
+            })
+            if (upserted) customer = upserted
+          } catch {}
+        }
+
+        if (customer) {
+          const merged: Customer = {
             line_user_id: profile.userId,
             display_name: profile.displayName,
             picture_url:  profile.pictureUrl,
-          })
-          if (upserted) customer = upserted
-        } catch {}
-        if (customer) {
-          setUser(customer)
-          localStorage.setItem('vela_user', JSON.stringify(customer))
+            ...customer,
+          }
+          setUser(merged)
+          localStorage.setItem('vela_user', JSON.stringify(merged))
         }
       } catch (e) {
         console.error('[auto-login]', e)
