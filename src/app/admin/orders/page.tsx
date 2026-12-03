@@ -17,6 +17,8 @@ type Order = {
   channel: string; status: string
   slip_url?: string; paid_at?: string; note?: string; total?: number
   preferred_carrier?: string
+  gift_items?: { sku?: string; name?: string; qty?: number }[]
+  promo_codes?: string[]
   trackings?: { tracking?: string; carrier?: string; ship_date?: string }[]
 }
 type ShipInfo = { tracking?: string; carrier?: string }
@@ -606,8 +608,17 @@ export default function AdminOrdersPage() {
                         <span className="text-xs px-2 py-0.5 rounded-full font-mono"
                           style={{ background: '#D64B2A', color: '#EDE8DF' }}>💳 มีสลิป!</span>
                       )}
+                      {o.gift_items && o.gift_items.length > 0 && (
+                        <span className="text-xs px-2 py-0.5 rounded-full font-mono"
+                          style={{ background: '#1A6B3C', color: '#EDE8DF' }}>🎁 GWP</span>
+                      )}
                     </div>
                     <p className="text-xs font-mono truncate" style={{ color: '#8C7B6E' }}>{o.sku}</p>
+                    {o.gift_items && o.gift_items.length > 0 && (
+                      <p className="text-xs font-bold mt-0.5" style={{ color: '#1A6B3C' }}>
+                        🎁 แถม: {o.gift_items.map(g => `${g.name || g.sku} × ${g.qty || 1}`).join(', ')}
+                      </p>
+                    )}
                     <p className="text-xs font-mono mt-0.5" style={{ color: '#C5BAB0' }}>
                       {o.order_id} · {o.order_date}
                       {s?.tracking && ` · ${s.tracking}`}

@@ -10,7 +10,7 @@ import AddressList from '@/components/AddressList'
 import { getUtm } from '@/lib/utm'
 import { fbTrack } from '@/lib/fbpixel'
 import { oaiqTrack, satang, toContents, getOppref, getObref } from '@/lib/oaiq'
-import { FIRST_ORDER_CAP, bestDiscount } from '@/lib/promo'
+import { FIRST_ORDER_CAP, bestDiscount, evalGwp, fetchActivePromotions, type Promotion } from '@/lib/promo'
 import { authHeaders } from '@/lib/customerAuth'
 
 const API    = process.env.NEXT_PUBLIC_API_URL    || 'https://vela-tracking.onrender.com'
@@ -139,6 +139,8 @@ function CheckoutForm() {
   const [firstOrderDiscount, setFirstOrderDiscount] = useState(false)
   const [vipPct, setVipPct] = useState(0)   // ส่วนลด VIP ต่อคน (ตั้งในหน้าจัดการลูกค้า)
   const [carrier, setCarrier] = useState<CarrierId>('thailand_post')  // ขนส่งที่ลูกค้าเลือก
+  const [promos, setPromos] = useState<Promotion[]>([])   // โปร GWP จาก backend (แสดงผล)
+  useEffect(() => { fetchActivePromotions(API, 'web').then(setPromos) }, [])
 
   // เช็คส่วนลดลูกค้าใหม่ + VIP จาก backend
   // นโยบายใหม่ (27/07): guest ได้ส่วนลดด้วย — เช็คจาก "เบอร์ที่กรอกในฟอร์ม" ถ้ายังไม่ล็อกอิน
@@ -169,6 +171,9 @@ function CheckoutForm() {
   // (กันเคสตะกร้าเก่าที่ไม่มี price_original → บรรทัดส่วนลดจะได้ไม่หาย) · ทุกสินค้าตั้งราคาแบบลด 30%
   const unitFull = (p: number, po?: number) => (po && po > p) ? po : Math.round(p / 0.7)
   const fullSubtotal = cart.reduce((s, i) => s + unitFull(i.price, i.price_original) * i.qty, 0)
+
+  // โปร GWP (ของแถม) — คำนวณเพื่อแสดงผลเท่านั้น (ของแถมจริงตัดสินที่ backend ตอนสั่ง)
+  const gwp = evalGwp(promos, cart)
 
   // ประกอบที่อยู่เต็มให้สมบูรณ์สำหรับพิมพ์ label (บ้านเลขที่ + ตำบล/แขวง + อำเภอ/เขต)
   const composeFullAddress = () => {
@@ -454,6 +459,21 @@ function CheckoutForm() {
               </div>
             )
           })}
+          {/* โปร GWP — ของแถมเมื่อเข้าเงื่อนไข / ชวนเพิ่มเมื่อยังไม่ถึง */}
+          {gwp && gwp.qualified && (
+            <div className="px-5 py-3 flex justify-between items-center border-b" style={{ borderColor: '#E0D9CE', background: '#F0F7F2' }}>
+              <p className="text-sm" style={{ color: '#1A6B3C' }}>🎁 {gwp.giftName} × {gwp.promo.gift_qty || 1}</p>
+              <p className="text-sm font-mono font-black" style={{ color: '#1A6B3C' }}>ฟรี</p>
+            </div>
+          )}
+          {gwp && !gwp.qualified && gwp.qty > 0 && (
+            <div className="px-5 py-3 border-b" style={{ borderColor: '#E0D9CE', background: '#FFF9EC' }}>
+              <p className="text-xs font-bold mb-1.5" style={{ color: '#B8860B' }}>{gwp.nudgeText}</p>
+              <div className="h-2 rounded-full overflow-hidden" style={{ background: '#EDE3C8' }}>
+                <div className="h-full rounded-full transition-all" style={{ background: '#1A6B3C', width: `${Math.min(100, Math.round((gwp.qty / gwp.minQty) * 100))}%` }} />
+              </div>
+            </div>
+          )}
           {/* รวมสินค้า (ราคาเต็ม) — ยอดก่อนหักส่วนลด */}
           <div className="px-5 py-3 flex justify-between border-b" style={{ borderColor: '#E0D9CE' }}>
             <p className="text-sm font-mono" style={{ color: '#8C7B6E' }}>รวมสินค้า (ราคาเต็ม)</p>

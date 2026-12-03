@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext'
 import { fbTrack } from '@/lib/fbpixel'
 import { oaiqTrack, satang } from '@/lib/oaiq'
 import { SKU_META, SKU_DETAIL } from '@/lib/products-data'
+import { fetchActivePromotions, type Promotion } from '@/lib/promo'
 
 type Spec = { label: string; value: string }
 type ProductDetail = {
@@ -37,6 +38,11 @@ export default function ProductClient({ sku }: { sku: string }) {
   const [loading,    setLoading]    = useState(true)
   const [cartCount,  setCartCount]  = useState(0)
   const [cartTotal,  setCartTotal]  = useState(0)
+  const [promos,     setPromos]     = useState<Promotion[]>([])   // โปร GWP (แสดง badge)
+  useEffect(() => {
+    const API = process.env.NEXT_PUBLIC_API_URL || 'https://vela-tracking.onrender.com'
+    fetchActivePromotions(API, 'web').then(setPromos)
+  }, [])
 
   // โหลด cart count จาก localStorage
   useEffect(() => {
@@ -71,6 +77,10 @@ export default function ProductClient({ sku }: { sku: string }) {
   const prod200 = products.find(p => p.sku === `${rawSku}-200`)
   const current = sizeOption === '200ml' && prod200 ? prod200 : prod1L
   const soldOut = current?.in_stock === false   // ขนาดที่เลือกนี้หมด (แต่ละขนาดเช็คแยก)
+  // โปร GWP — โชว์ badge ถ้าสินค้า 1L ตัวนี้เข้าเงื่อนไขโปร (ของแถมจริงตัดสินที่ backend)
+  const gwpPromo = promos.find(p => p.type === 'gift_with_purchase'
+    && (p.eligible_skus || []).map(s => s.toUpperCase()).includes(rawSku))
+  const showGwp = !!gwpPromo && sizeOption === '1L' && !soldOut
 
   // ── รวมข้อมูลหน้าสินค้า: DB (detail/image_url) ทับ ของเดิมใน products-data.ts เป็น fallback ──
   const hardMeta   = SKU_META[rawSku]
@@ -260,6 +270,16 @@ export default function ProductClient({ sku }: { sku: string }) {
               </div>
             ) : (
               <>
+                {/* โปร GWP — ซื้อครบรับของแถมฟรี */}
+                {showGwp && (
+                  <div className="mb-3 rounded-xl px-4 py-2.5 flex items-center gap-2"
+                    style={{ background: '#F0F7F2', border: '1.5px solid #1A6B3C' }}>
+                    <span style={{ fontSize: 18 }}>🎁</span>
+                    <p className="text-xs font-bold leading-snug" style={{ color: '#1A6B3C' }}>
+                      {gwpPromo?.banner_text || `ซื้อ 1L ครบ ${gwpPromo?.min_qty || 2} ถุง รับ ${gwpPromo?.gift_name || 'ของแถม'} ฟรี`}
+                    </p>
+                  </div>
+                )}
                 {/* Qty + cart */}
                 <div className="flex gap-3 items-center mb-3">
                   <div className="flex items-center gap-2 rounded-xl border-2 px-3 py-2.5"

@@ -259,6 +259,14 @@ function OrderCompleteContent() {
                 <p className="text-xs font-mono mb-1" style={{ color: '#C5BAB0' }}>สินค้า</p>
                 <p className="text-sm" style={{ color: '#3D1F0F' }}>{order.sku}</p>
               </div>
+              {/* ของแถม GWP */}
+              {Array.isArray(order.gift_items) && order.gift_items.length > 0 && (
+                <div className="rounded-xl px-3 py-2" style={{ background: '#F0F7F2', border: '1px solid #1A6B3C' }}>
+                  <p className="text-sm font-bold" style={{ color: '#1A6B3C' }}>
+                    🎁 ของแถม: {order.gift_items.map((g: any) => `${g.name || g.sku} × ${g.qty || 1}`).join(', ')} <span style={{ fontWeight: 400 }}>(ฟรี)</span>
+                  </p>
+                </div>
+              )}
               {/* ยอดรวม */}
               {order.total > 0 && (
                 <div className="flex justify-between items-center pt-2 border-t" style={{ borderColor: '#E0D9CE' }}>
