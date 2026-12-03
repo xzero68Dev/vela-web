@@ -1,5 +1,5 @@
 'use client'
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useEffect, useCallback, useRef } from 'react'
 import { useAdminAuth } from '@/components/useAdminAuth'
 import { adminHeaders, onAdminUnauthorized } from '@/components/auth'
 import AdminNav from '@/components/AdminNav'
@@ -125,6 +125,35 @@ export default function AdminOrdersPage() {
     note: '', status: 'ชำระแล้ว', total: '', tracking: '', carrier: 'POST SABUY', shipping_cost: '',
   })
   const [cItems, setCItems] = useState<{ sku: string; name: string; qty: number; price: number }[]>([])
+  // สั่งเอง: พิมพ์เบอร์ครบ 10 หลัก → ดึงชื่อ/ที่อยู่ลูกค้าเก่ามาเติมอัตโนมัติ
+  const [cAddrKey,  setCAddrKey]  = useState(0)   // bump เพื่อ remount AddressForm ให้โชว์ค่าที่เติม
+  const [lookupMsg, setLookupMsg] = useState('')
+  const lastLookupPhone = useRef('')
+  useEffect(() => {
+    if (!createOpen) return
+    const ph = (cAddr.phone || '').replace(/\D/g, '')
+    if (ph.length !== 10) { setLookupMsg(''); return }
+    if (lastLookupPhone.current === ph) return
+    const t = setTimeout(async () => {
+      lastLookupPhone.current = ph
+      try {
+        const res = await fetch(`${API}/admin/customer-lookup?phone=${ph}`, { headers: adminHeaders() })
+        if (!res.ok) return
+        const d = await res.json()
+        if (!d.found) { setLookupMsg('ลูกค้าใหม่ (ไม่พบในระบบ)'); return }
+        setCAddr(prev => ({
+          ...prev,
+          name:         prev.name         || d.name         || '',
+          full_address: prev.full_address || d.full_address || '',
+          province:     prev.province     || d.province     || '',
+          zip:          prev.zip          || (d.zip ? String(d.zip) : ''),
+        }))
+        setCAddrKey(k => k + 1)
+        setLookupMsg(`✓ ดึงข้อมูลลูกค้าเก่าแล้ว (เคยสั่ง ${d.order_count || 0} ครั้ง) — แก้ได้ถ้าต้องการ`)
+      } catch {}
+    }, 450)
+    return () => clearTimeout(t)
+  }, [cAddr.phone, createOpen])
   // รวมที่อยู่เป็นบรรทัดเดียว (กทม.ใช้ แขวง/เขต, ตจว.ใช้ ต./อ.)
   const buildFullAddr = (a: AddressData) => {
     const bkk = (a.province || '').includes('กรุงเทพ')
@@ -140,6 +169,7 @@ export default function AdminOrdersPage() {
     setCAddr(emptyAddr)
     setCForm({ note: '', status: 'ชำระแล้ว', total: '', tracking: '', carrier: 'POST SABUY', shipping_cost: '' })
     setCItems([]); setCreateOpen(true)
+    setLookupMsg(''); lastLookupPhone.current = ''; setCAddrKey(k => k + 1)
     if (!prodList.length) {
       try { const r = await fetch(`${API}/products`); const d = await r.json(); setProdList(Array.isArray(d.products) ? d.products : []) } catch {}
     }
@@ -739,8 +769,14 @@ export default function AdminOrdersPage() {
               <button onClick={() => setCreateOpen(false)} style={{ color: '#8C7B6E', fontSize: 22 }}>✕</button>
             </div>
             <div className="px-5 py-4 space-y-3">
-              {/* ชื่อ + เบอร์ + ที่อยู่ (autocomplete ตำบล/อำเภอ/จังหวัด/ไปรษณีย์) */}
-              <AddressForm hideButton initial={cAddr} onChange={setCAddr} onSave={() => {}} />
+              {/* ชื่อ + เบอร์ + ที่อยู่ (autocomplete ตำบล/อำเภอ/จังหวัด/ไปรษณีย์)
+                  พิมพ์เบอร์ครบ 10 หลัก → ดึงข้อมูลลูกค้าเก่ามาเติมให้อัตโนมัติ */}
+              <AddressForm key={cAddrKey} hideButton initial={cAddr} onChange={setCAddr} onSave={() => {}} />
+              {lookupMsg && (
+                <p className="text-xs font-mono" style={{ color: lookupMsg.startsWith('✓') ? '#1A6B3C' : '#8C7B6E' }}>
+                  {lookupMsg}
+                </p>
+              )}
 
               <div className="rounded-xl border-2 p-3 space-y-2" style={{ borderColor: '#E0D9CE', background: '#F5F1EB' }}>
                 <p className="text-xs font-mono" style={{ color: '#8C7B6E' }}>สินค้า</p>

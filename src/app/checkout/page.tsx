@@ -79,7 +79,28 @@ function CheckoutForm() {
         province:    def.province    || prev.province,
         zip:         def.zip         || prev.zip,
       }))
+    } else {
+      // ไม่มีในสมุดที่อยู่ → เติมจาก "ออเดอร์ล่าสุด" ของเบอร์นี้ (ลูกค้าเก่าจะได้ไม่ต้องพิมพ์ใหม่)
+      prefillFromLastOrder(phone)
     }
+  }
+
+  // เติมที่อยู่จากออเดอร์ล่าสุด — เฉพาะช่องที่ยังว่าง (ไม่ทับที่ลูกค้าพิมพ์เอง)
+  const prefillFromLastOrder = async (phone: string) => {
+    try {
+      const res = await fetch(`${API}/my/orders?phone=${encodeURIComponent(phone)}&limit=1`, { headers: authHeaders() })
+      if (!res.ok) return
+      const o = ((await res.json()).orders || [])[0]
+      if (!o) return
+      setForm(prev => ({
+        ...prev,
+        name:     prev.name     || o.customer     || '',
+        phone:    prev.phone    || phone,
+        address:  prev.address  || o.full_address || '',
+        province: prev.province || o.province      || '',
+        zip:      prev.zip      || (o.zip ? String(o.zip) : ''),
+      }))
+    } catch {}
   }
 
   // Auto-fill จาก LINE user (ดึงข้อมูลทั้งหมดจาก customers table)
