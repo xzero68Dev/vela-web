@@ -15,6 +15,7 @@ type Customer = {
   address?:     string
   province?:    string
   zip?:         string
+  public_name_set?: boolean   // ลูกค้าตั้งชื่อที่โชว์เองแล้วหรือยัง (false = ชื่อถูกปิดบางส่วนในหน้า public)
 }
 
 type AuthContextType = {

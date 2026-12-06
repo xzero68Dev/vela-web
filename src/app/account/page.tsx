@@ -794,6 +794,13 @@ export default function AccountPage() {
             {/* ชื่อที่แสดงใน Ranking */}
             <div className="rounded-2xl border-2 p-4" style={{ background: '#F5F1EB', borderColor: '#E0D9CE' }}>
               <p className="text-xs font-mono uppercase tracking-wider mb-3" style={{ color: '#C5BAB0' }}>ชื่อที่แสดงใน Ranking 🏆</p>
+              {user && !user.public_name_set && (
+                <div className="rounded-xl px-3 py-2 mb-3" style={{ background: '#FFF9EC', border: '1px solid #E6C200' }}>
+                  <p className="text-xs font-bold leading-snug" style={{ color: '#9A7B00' }}>
+                    👋 ตอนนี้ระบบ<strong>ปิดชื่อของคุณไว้บางส่วน</strong>ในหน้าอันดับ (เพื่อความเป็นส่วนตัว) — ตั้งชื่อที่อยากให้โชว์เองด้านล่าง แล้วกดบันทึก จะแสดงเต็มชื่อที่คุณตั้ง
+                  </p>
+                </div>
+              )}
               <div className="flex gap-2">
                 <input
                   value={form.name}
