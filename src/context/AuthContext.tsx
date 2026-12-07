@@ -198,10 +198,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
         if (customer) {
           const merged: Customer = {
-            line_user_id: profile.userId,
-            display_name: profile.displayName,
-            picture_url:  profile.pictureUrl,
             ...customer,
+            line_user_id: customer.line_user_id || profile.userId,
+            display_name: customer.display_name || profile.displayName,
+            picture_url:  customer.picture_url  || profile.pictureUrl,
           }
           setUser(merged)
           localStorage.setItem('vela_user', JSON.stringify(merged))
