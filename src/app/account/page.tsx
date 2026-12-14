@@ -312,6 +312,9 @@ export default function AccountPage() {
   const [myRank,      setMyRank]      = useState<{ rank: number; points: number } | null>(null)
   const [rankMonth,   setRankMonth]   = useState('')
   const [totalPoints, setTotalPoints] = useState<number | null>(null)
+  const [pointsHistory, setPointsHistory] = useState<any[]>([])
+  const [showPoints,    setShowPoints]    = useState(false)
+  const [pointsLoading, setPointsLoading] = useState(false)
   const [addresses, setAddresses] = useState<any[]>([])
 
   const fetchAddresses = useCallback(async () => {
@@ -562,6 +565,64 @@ export default function AccountPage() {
               </div>
             )}
           </Link>
+        )}
+
+        {/* ประวัติแต้ม — ที่มาของแต้มแต่ละก้อน (วันที่/ช่องทาง/ออเดอร์) */}
+        {user.phone && totalPoints !== null && (
+          <div className="rounded-2xl border-2 mb-5 overflow-hidden" style={{ background: '#F5F1EB', borderColor: '#D8D0C5' }}>
+            <button
+              onClick={async () => {
+                const next = !showPoints
+                setShowPoints(next)
+                if (next && pointsHistory.length === 0) {
+                  setPointsLoading(true)
+                  try {
+                    const r = await fetch(`${API}/my/points?phone=${encodeURIComponent(user.phone)}&limit=100`, { headers: authHeaders() })
+                    if (onCustomerUnauthorized(r)) return
+                    const d = await r.json()
+                    setPointsHistory(Array.isArray(d.history) ? d.history : [])
+                  } catch { /* เงียบไว้ ไม่ให้หน้าพัง */ }
+                  finally { setPointsLoading(false) }
+                }
+              }}
+              className="w-full flex items-center justify-between px-5 py-3.5 text-left"
+            >
+              <span className="text-xs font-mono uppercase tracking-wider" style={{ color: '#8C7B6E' }}>📜 ประวัติแต้ม</span>
+              <span className="text-xs" style={{ color: '#C5BAB0' }}>{showPoints ? '▲ ซ่อน' : '▼ ดูย้อนหลัง'}</span>
+            </button>
+            {showPoints && (
+              <div className="px-5 pb-4">
+                {pointsLoading ? (
+                  <p className="text-center py-4 text-xs font-mono" style={{ color: '#C5BAB0' }}>กำลังโหลด...</p>
+                ) : pointsHistory.length === 0 ? (
+                  <p className="text-center py-4 text-xs font-mono" style={{ color: '#C5BAB0' }}>ยังไม่มีรายการแต้ม — สั่งซื้อแล้วพัสดุถึงจะได้แต้มนะครับ 🐰</p>
+                ) : (
+                  <div>
+                    {pointsHistory.map((h: any, i: number) => {
+                      const plus = (h.points ?? 0) >= 0
+                      const icon = h.kind === 'earn' ? '📦' : h.kind === 'redeem' ? '🎁' : h.kind === 'reverse' ? '↩️' : '✏️'
+                      return (
+                        <div key={i} className="flex items-start justify-between gap-3 py-2.5 border-b last:border-b-0" style={{ borderColor: '#E7E0D6' }}>
+                          <div className="min-w-0">
+                            <p className="text-sm" style={{ color: '#3D1F0F' }}>
+                              {icon} {h.label}
+                              {h.channel_th ? <span className="text-xs" style={{ color: '#8C7B6E' }}> · {h.channel_th}</span> : null}
+                            </p>
+                            <p className="text-xs font-mono mt-0.5 truncate" style={{ color: '#C5BAB0' }}>
+                              {h.date}{h.order_id ? ` · #${h.order_id}` : ''}{h.note ? ` · ${h.note}` : ''}
+                            </p>
+                          </div>
+                          <p className="text-sm font-black whitespace-nowrap" style={{ fontFamily: 'var(--font-display)', color: plus ? '#1A6B3C' : '#D64B2A' }}>
+                            {plus ? '+' : ''}{h.points}
+                          </p>
+                        </div>
+                      )
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
         )}
 
           {/* Tabs */}
