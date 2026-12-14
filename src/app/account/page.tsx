@@ -577,7 +577,7 @@ export default function AccountPage() {
                 if (next && pointsHistory.length === 0) {
                   setPointsLoading(true)
                   try {
-                    const r = await fetch(`${API}/my/points?phone=${encodeURIComponent(user.phone)}&limit=100`, { headers: authHeaders() })
+                    const r = await fetch(`${API}/my/points?phone=${encodeURIComponent(user.phone || '')}&limit=100`, { headers: authHeaders() })
                     if (onCustomerUnauthorized(r)) return
                     const d = await r.json()
                     setPointsHistory(Array.isArray(d.history) ? d.history : [])
