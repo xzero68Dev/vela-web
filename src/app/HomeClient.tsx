@@ -533,6 +533,33 @@ export default function HomeClient() {
         </div>
       </section>
 
+      {/* บทความ & สูตรเมนู — internal links (ให้คนคลิกดูต่อ + ส่งพลังอันดับ SEO จากหน้าแรกไปบทความ) */}
+      <section className="px-5 pb-16">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-2xl font-black uppercase mb-1 text-center" style={{ fontFamily: 'var(--font-display)', color: '#D64B2A' }}>
+            บทความ &amp; สูตรเมนู
+          </h2>
+          <p className="text-sm text-center mb-6" style={{ color: '#8C7B6E' }}>รู้จักกาแฟสกัดเย็น + เมนูทำเองที่บ้าน</p>
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 max-w-3xl mx-auto">
+            {[
+              { href: '/cold-brew-concentrate',  emoji: '📘', title: 'หัวเชื้อกาแฟสกัดเย็นคืออะไร' },
+              { href: '/cold-brew-recipes',      emoji: '🧋', title: '7 สูตรเมนูทำเองที่บ้าน' },
+              { href: '/how-to-brew-cold-brew',  emoji: '🥤', title: 'วิธีชง สัดส่วนหัวเชื้อ:น้ำ' },
+              { href: '/dirty-cookie-cold-brew', emoji: '🍪', title: 'Dirty Cookie Cold Brew (มีคลิป)' },
+              { href: '/cold-brew-vs-drip',      emoji: '⚖️', title: 'cold brew ต่างจากดริปยังไง' },
+              { href: '/cold-brew-health',       emoji: '💪', title: 'ดีต่อสุขภาพไหม คาเฟอีนเท่าไหร่' },
+            ].map(a => (
+              <Link key={a.href} href={a.href}
+                className="rounded-2xl border-2 p-4 transition-all hover:shadow-md active:scale-[0.99]"
+                style={{ background: '#F5F1EB', borderColor: '#E0D9CE' }}>
+                <div className="text-2xl mb-1">{a.emoji}</div>
+                <p className="text-sm font-bold leading-snug" style={{ color: '#3D1F0F' }}>{a.title}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Leaderboard teaser */}
       <LeaderboardTeaser />
 

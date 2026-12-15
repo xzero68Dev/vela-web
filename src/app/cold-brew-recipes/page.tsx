@@ -144,6 +144,15 @@ export default function ColdBrewRecipesPage() {
             </div>
           ))}
 
+          {/* เมนูเต็มพร้อมคลิป — ลิงก์ไปหน้าสูตรละเอียด (กัน orphan + ให้คนคลิกดูต่อ) */}
+          <div style={{ background: '#fff', border: `2px solid ${C.orange}`, borderRadius: 16, padding: '18px 20px', margin: '28px 0 8px' }}>
+            <p style={{ fontWeight: 800, fontSize: 17, margin: '0 0 6px' }}>🎬 เมนูพิเศษ พร้อมคลิปสอนทำ</p>
+            <p style={{ margin: '0 0 12px', color: '#4a3a2c', fontSize: 15 }}>สูตรแบบละเอียดทีละขั้น พร้อมคลิปวิธีทำจากร้าน</p>
+            <Link href="/dirty-cookie-cold-brew" style={{ color: C.orange, fontWeight: 800, fontSize: 16, textDecoration: 'none' }}>
+              🍪 Dirty Cookie Cold Brew — ดูสูตรเต็ม →
+            </Link>
+          </div>
+
           <h2 style={{ fontSize: 23, fontWeight: 800, margin: '36px 0 10px' }}>เคล็ดลับให้อร่อยขึ้น</h2>
           <ul style={{ paddingLeft: 22, margin: '10px 0' }}>
             <li>ใส่น้ำแข็งเต็มแก้ว กาแฟจะไม่จืดเร็วเพราะหัวเชื้อเข้มพออยู่แล้ว</li>
