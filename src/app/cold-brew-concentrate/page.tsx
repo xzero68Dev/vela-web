@@ -7,21 +7,21 @@ const URL  = `${SITE}/cold-brew-concentrate`
 const UPDATED = '2026-09-24'
 
 export const metadata: Metadata = {
-  title: 'Cold Brew Concentrate คืออะไร? หัวเชื้อกาแฟสกัดเย็น ชงยังไง เก็บได้กี่วัน',
+  title: 'Cold Brew Concentrate คืออะไร? หัวเชื้อกาแฟสกัดเย็น 1 ขวด 8–10 แก้ว ชงยังไง',
   description:
-    'รวมทุกเรื่องหัวเชื้อกาแฟสกัดเย็น (cold brew concentrate) — คืออะไร ต่างจากกาแฟสกัดเย็นพร้อมดื่มยังไง ชงสัดส่วนเท่าไหร่ เก็บได้กี่วัน พร้อมสูตรชงง่าย ๆ ที่บ้าน',
+    'รวมทุกเรื่องหัวเชื้อกาแฟสกัดเย็น (cold brew concentrate) — คืออะไร ต่างจากแบบพร้อมดื่มยังไง ชงสัดส่วน 1:1 เก็บได้กี่วัน 1 ขวดชงได้ 8–10 แก้ว พร้อมสูตรชงง่ายที่บ้าน',
   keywords: ['cold brew concentrate', 'หัวเชื้อกาแฟสกัดเย็น', 'กาแฟสกัดเย็นเข้มข้น', 'cold brew คือ', 'กาแฟสกัดเย็น ชงยังไง', 'cold brew concentrate ไทย'],
   alternates: { canonical: URL },
   openGraph: {
-    title: 'Cold Brew Concentrate คืออะไร? หัวเชื้อกาแฟสกัดเย็น ฉบับเข้าใจง่าย',
-    description: 'คืออะไร ต่างจากพร้อมดื่มยังไง ชงสัดส่วนเท่าไหร่ เก็บได้กี่วัน — อ่านจบชงเป็นทันที',
+    title: 'Cold Brew Concentrate คืออะไร? หัวเชื้อกาแฟสกัดเย็น 1 ขวด 8–10 แก้ว',
+    description: 'คืออะไร ต่างจากพร้อมดื่มยังไง ชง 1:1 เก็บได้กี่วัน 1 ขวดชงได้ 8–10 แก้ว — อ่านจบชงเป็นทันที',
     url: URL, siteName: 'VeLA Cold Brew', type: 'article', locale: 'th_TH',
     images: [{ url: `${SITE}/logo.png`, alt: 'VeLA Cold Brew Concentrate' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Cold Brew Concentrate คือ? หัวเชื้อกาแฟสกัดเย็น ชงยังไง',
-    description: 'คืออะไร ต่างจากพร้อมดื่มยังไง ชงสัดส่วนเท่าไหร่ เก็บได้กี่วัน',
+    title: 'หัวเชื้อกาแฟสกัดเย็น (Cold Brew Concentrate) คือ? 1 ขวด 8–10 แก้ว',
+    description: 'คืออะไร ต่างจากพร้อมดื่ม ชง 1:1 เก็บได้กี่วัน 1 ขวดชงได้ 8–10 แก้ว',
   },
 }
 

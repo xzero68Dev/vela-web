@@ -11,10 +11,10 @@ const CLARITY_ID   = process.env.NEXT_PUBLIC_CLARITY_ID || ''
 export const metadata: Metadata = {
   metadataBase: new URL('https://velacoldbrew.com'),
   title: {
-    default: 'VeLA Cold Brew Coffee | กาแฟสกัดเย็น ภูเก็ต',
+    default: 'VeLA Cold Brew หัวเชื้อกาแฟสกัดเย็น ภูเก็ต · 1 ถุงชงได้ 10 แก้ว',
     template: '%s | VeLA Cold Brew Coffee',
   },
-  description: 'กาแฟสกัดเย็นเข้มข้น (cold brew concentrate) จากภูเก็ต สกัดเย็น 24 ชั่วโมง หอม เข้มข้น ไม่ขม ชงง่าย สั่งออนไลน์ส่งทั่วไทย',
+  description: 'หัวเชื้อกาแฟสกัดเย็นเข้มข้น (cold brew concentrate) จากภูเก็ต — 1 ถุงชงได้ ~10 แก้ว เมล็ด Arabica แม่จันใต้ ไม่มีน้ำตาล ผลิตสดทุกวัน สั่งออนไลน์ ส่งฟรีทั่วไทย',
   keywords: [
     'cold brew', 'cold brew concentrate', 'กาแฟสกัดเย็น', 'กาแฟสกัดเย็นเข้มข้น',
     'หัวเชื้อกาแฟ', 'ภูเก็ต', 'VeLA', 'กาแฟ', 'สั่งออนไลน์', 'ส่งทั่วไทย',
@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     locale: 'th_TH',
     url: 'https://velacoldbrew.com',
     siteName: 'VeLA Cold Brew Coffee',
-    title: 'VeLA Cold Brew Coffee | กาแฟสกัดเย็น ภูเก็ต',
-    description: 'กาแฟสกัดเย็นคุณภาพสูงจากภูเก็ต สกัดเย็น 24 ชั่วโมง หอม เข้มข้น ไม่ขม สั่งออนไลน์ส่งถึงบ้าน',
+    title: 'VeLA Cold Brew หัวเชื้อกาแฟสกัดเย็น ภูเก็ต · 1 ถุงชงได้ 10 แก้ว',
+    description: 'หัวเชื้อกาแฟสกัดเย็นจากภูเก็ต 1 ถุงชงได้ ~10 แก้ว ไม่มีน้ำตาล ผลิตสดทุกวัน — สั่งออนไลน์ ส่งฟรีทั่วไทย',
     images: [{ url: '/logo.png', width: 800, height: 600, alt: 'VeLA Cold Brew Coffee' }],
   },
   twitter: {
     card: 'summary',
-    title: 'VeLA Cold Brew Coffee | กาแฟสกัดเย็น ภูเก็ต',
-    description: 'กาแฟสกัดเย็นคุณภาพสูงจากภูเก็ต สกัดเย็น 24 ชั่วโมง หอม เข้มข้น ไม่ขม',
+    title: 'VeLA Cold Brew หัวเชื้อกาแฟสกัดเย็น ภูเก็ต · 1 ถุง 10 แก้ว',
+    description: 'หัวเชื้อกาแฟสกัดเย็นจากภูเก็ต 1 ถุง ~10 แก้ว ไม่มีน้ำตาล ส่งฟรีทั่วไทย',
   },
   robots: {
     index: true,
