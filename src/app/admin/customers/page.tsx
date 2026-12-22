@@ -27,6 +27,7 @@ export default function CustomersPage() {
   const [loading, setLoad]  = useState(true)
   const [saving, setSaving] = useState<number | null>(null)
   const [refBusy, setRefBusy] = useState<number | null>(null)
+  const [pointBusy, setPointBusy] = useState<number | null>(null)
   const [backfilling, setBackfilling] = useState(false)
   const [draft, setDraft]   = useState<Record<number, number>>({})
   const [msg, setMsg]       = useState('')
@@ -82,6 +83,32 @@ export default function CustomersPage() {
     } catch (e: unknown) {
       setMsg(`✗ ${e instanceof Error ? e.message : 'ไม่สำเร็จ'}`)
     } finally { setRefBusy(null) }
+  }
+
+  const addPoints = async (c: Customer) => {
+    if (!c.phone) { setMsg('✗ ลูกค้าคนนี้ยังไม่มีเบอร์โทร'); return }
+    const name = c.name || c.display_name || c.phone
+    const amtStr = prompt(`ปรับแต้มให้ ${name}\nใส่จำนวนแต้ม  (+ เพิ่ม / - ลด)\nเช่น  44  หรือ  -10`)
+    if (amtStr === null) return
+    const delta = parseFloat(amtStr)
+    if (!delta || isNaN(delta)) { setMsg('✗ จำนวนแต้มไม่ถูกต้อง'); return }
+    const reason = prompt('เหตุผล (ลูกค้าจะเห็นข้อความนี้ในประวัติแต้ม)', 'แต้มออเดอร์เก่าก่อนเข้าระบบ')
+    if (reason === null) return
+    if (!reason.trim()) { setMsg('✗ ต้องใส่เหตุผล'); return }
+    setPointBusy(c.id); setMsg('')
+    try {
+      const res = await fetch(`${API}/admin/points/adjust`, {
+        method: 'POST',
+        headers: adminHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify({ phone: c.phone, delta, reason: reason.trim() }),
+      })
+      const d = await res.json()
+      if (!res.ok) throw new Error(d.detail || 'error')
+      const balTxt = (d.balance ?? null) !== null ? ` — ยอดรวมตอนนี้ ${d.balance} แต้ม` : ''
+      setMsg(`✓ ${delta > 0 ? 'เพิ่ม' : 'ลด'}แต้ม ${Math.abs(delta)} ให้ ${name} แล้ว${balTxt}`)
+    } catch (e: unknown) {
+      setMsg(`✗ ${e instanceof Error ? e.message : 'ไม่สำเร็จ'}`)
+    } finally { setPointBusy(null) }
   }
 
   const backfillPoints = async () => {
@@ -191,6 +218,12 @@ export default function CustomersPage() {
                       {refBusy === c.id ? '...' : '+ ผู้แนะนำ'}
                     </button>
                   )}
+                  <button onClick={() => addPoints(c)} disabled={pointBusy === c.id || !c.phone}
+                    title="ปรับแต้มมือ (เพิ่ม/ลด) — บันทึกเป็น 'ปรับแต้มโดยร้าน' ลูกค้าเห็นในประวัติ"
+                    style={{ padding: '8px 12px', borderRadius: 8, border: '2px solid #B8860B', fontWeight: 700, fontSize: 12,
+                      cursor: c.phone ? 'pointer' : 'default', background: '#FFF6DA', color: '#8A6400', whiteSpace: 'nowrap' }}>
+                    {pointBusy === c.id ? '...' : '+ แต้ม'}
+                  </button>
                 </div>
               </div>
             )
