@@ -5,6 +5,8 @@ import Link from 'next/link'
 const SITE = 'https://velacoldbrew.com'
 const URL  = `${SITE}/salted-caramel-shaken-cold-brew`
 const IMG  = `${SITE}/recipes/salted-caramel-shaken-cold-brew.jpg`
+const TTURL = 'https://www.tiktok.com/@velacoldbrew/video/7723542979851341064'
+const TTID  = '7723542979851341064'
 const UPDATED = '2026-12-28'
 
 export const metadata: Metadata = {
@@ -70,6 +72,16 @@ export default function SaltedCaramelShakenColdBrewPage() {
     recipeYield: '1 แก้ว',
     recipeIngredient: INGREDIENTS,
     recipeInstructions: STEPS.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })),
+    video: {
+      '@type': 'VideoObject',
+      name: 'วิธีทำ Salted Caramel Shaken Cold Brew',
+      description: 'คลิปสอนทำ Salted Caramel Shaken Cold Brew กาแฟสกัดเย็นคาราเมลเค็มแบบเขย่า จาก VeLA Cold Brew',
+      thumbnailUrl: [IMG],
+      contentUrl: TTURL,
+      embedUrl: TTURL,
+      uploadDate: UPDATED,
+      duration: 'PT40S',
+    },
   }
   const faqLd = {
     '@context': 'https://schema.org', '@type': 'FAQPage',
@@ -92,6 +104,8 @@ export default function SaltedCaramelShakenColdBrewPage() {
       <Script id="ld-recipe-saltedcaramel" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(recipeLd) }} />
       <Script id="ld-faq-saltedcaramel" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
       <Script id="ld-breadcrumb-saltedcaramel" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }} />
+      {/* TikTok embed script */}
+      <Script src="https://www.tiktok.com/embed.js" strategy="lazyOnload" />
 
       <main style={{ background: C.cream, minHeight: '100vh', color: C.brown }}>
         <article style={{ maxWidth: 760, margin: '0 auto', padding: '32px 20px 72px', lineHeight: 1.75, fontSize: 17 }}>
@@ -115,6 +129,17 @@ export default function SaltedCaramelShakenColdBrewPage() {
             <Link href="/product/HONEY" style={{ color: C.orange, fontWeight: 700 }}>หัวเชื้อ VeLA Cold Brew รส Honey</Link>{' '}
             กับเชคเกอร์
           </p>
+
+          {/* คลิป TikTok */}
+          <h2 style={{ fontSize: 23, fontWeight: 800, margin: '32px 0 12px' }}>ดูคลิปวิธีทำ</h2>
+          <div style={{ display: 'flex', justifyContent: 'center', margin: '0 0 8px' }}>
+            <blockquote className="tiktok-embed" cite={TTURL} data-video-id={TTID}
+              style={{ maxWidth: 605, minWidth: 288, margin: 0 }}>
+              <section>
+                <a target="_blank" rel="noopener noreferrer" href={TTURL}>ดูคลิป Salted Caramel Shaken Cold Brew บน TikTok @velacoldbrew</a>
+              </section>
+            </blockquote>
+          </div>
 
           {/* ส่วนผสม */}
           <h2 style={{ fontSize: 23, fontWeight: 800, margin: '36px 0 10px' }}>ส่วนผสม (1 แก้ว)</h2>
