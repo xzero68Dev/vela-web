@@ -543,11 +543,13 @@ export default function HomeClient() {
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 max-w-3xl mx-auto">
             {[
               { href: '/cold-brew-concentrate',  emoji: '📘', title: 'หัวเชื้อกาแฟสกัดเย็นคืออะไร' },
-              { href: '/cold-brew-recipes',      emoji: '🧋', title: '7 สูตรเมนูทำเองที่บ้าน' },
               { href: '/how-to-brew-cold-brew',  emoji: '🥤', title: 'วิธีชง สัดส่วนหัวเชื้อ:น้ำ' },
-              { href: '/dirty-cookie-cold-brew', emoji: '🍪', title: 'Dirty Cookie Cold Brew (มีคลิป)' },
               { href: '/cold-brew-vs-drip',      emoji: '⚖️', title: 'cold brew ต่างจากดริปยังไง' },
               { href: '/cold-brew-health',       emoji: '💪', title: 'ดีต่อสุขภาพไหม คาเฟอีนเท่าไหร่' },
+              { href: '/cold-brew-diet',         emoji: '🥗', title: 'กาแฟดำคุมน้ำหนัก ดื่มยังไง' },
+              { href: '/cold-brew-recipes',      emoji: '🧋', title: '7 สูตรเมนูทำเองที่บ้าน' },
+              { href: '/dirty-cookie-cold-brew', emoji: '🍪', title: 'Dirty Cookie Cold Brew (มีคลิป)' },
+              { href: '/apple-cold-brew',        emoji: '🍎', title: 'Apple Cold Brew น้ำแอปเปิ้ลแยกชั้น' },
             ].map(a => (
               <Link key={a.href} href={a.href}
                 className="rounded-2xl border-2 p-4 transition-all hover:shadow-md active:scale-[0.99]"
@@ -556,6 +558,13 @@ export default function HomeClient() {
                 <p className="text-sm font-bold leading-snug" style={{ color: '#3D1F0F' }}>{a.title}</p>
               </Link>
             ))}
+          </div>
+          <div className="text-center mt-6">
+            <Link href="/cold-brew-articles"
+              className="inline-block text-sm font-bold px-5 py-2.5 rounded-xl border-2 transition-all hover:opacity-80"
+              style={{ borderColor: '#D64B2A', color: '#D64B2A' }}>
+              ดูบทความทั้งหมด →
+            </Link>
           </div>
         </div>
       </section>

@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // หน้าหลักที่ต้องการให้ Google เก็บ (คงที่)
   const staticEntries: MetadataRoute.Sitemap = [
     { url: `${SITE}/`,                       lastModified: now, changeFrequency: 'weekly',  priority: 1.0 },
+    { url: `${SITE}/cold-brew-articles`,     lastModified: now, changeFrequency: 'weekly',  priority: 0.8 },
     { url: `${SITE}/cold-brew-concentrate`,  lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${SITE}/cold-brew-vs-drip`,      lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${SITE}/cold-brew-recipes`,      lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
