@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: 'กาแฟสกัดเย็นดีต่อสุขภาพไหม? คาเฟอีนเท่าไหร่',
     description: 'คาเฟอีน · กรดน้อยกว่ากาแฟร้อน · แคลอรี่ · ดื่มแค่ไหนพอดี — ข้อมูลทั่วไปเข้าใจง่าย',
     url: URL, siteName: 'VeLA Cold Brew', type: 'article', locale: 'th_TH',
-    images: [{ url: `${SITE}/logo.png`, alt: 'VeLA Cold Brew' }],
+    images: [{ url: `${SITE}/articles/cold-brew-health.jpg`, width: 1200, height: 675, alt: 'VeLA Cold Brew' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -38,7 +38,7 @@ export default function ColdBrewHealthPage() {
     '@context': 'https://schema.org', '@type': 'Article',
     headline: 'กาแฟสกัดเย็นดีต่อสุขภาพไหม? คาเฟอีนเท่าไหร่ ดื่มแค่ไหนพอดี',
     description: 'ข้อมูลทั่วไปเรื่องกาแฟสกัดเย็น คาเฟอีน กรด แคลอรี่ และปริมาณที่เหมาะสม',
-    image: [`${SITE}/logo.png`], inLanguage: 'th-TH',
+    image: [`${SITE}/articles/cold-brew-health.jpg`], inLanguage: 'th-TH',
     datePublished: UPDATED, dateModified: UPDATED,
     author: { '@type': 'Organization', name: 'VeLA Cold Brew', url: SITE },
     publisher: { '@id': `${SITE}/#organization` }, mainEntityOfPage: URL,
@@ -71,7 +71,14 @@ export default function ColdBrewHealthPage() {
           <h1 style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.3, margin: '0 0 12px' }}>
             กาแฟสกัดเย็นดีต่อสุขภาพไหม? คาเฟอีนเท่าไหร่ ดื่มแค่ไหนพอดี
           </h1>
-          <p style={{ color: C.muted, fontSize: 14, marginBottom: 28 }}>อัปเดตล่าสุด 14 ธันวาคม 2026 · โดย VeLA Cold Brew</p>
+          <p style={{ color: C.muted, fontSize: 14, marginBottom: 16 }}>อัปเดตล่าสุด 14 ธันวาคม 2026 · โดย VeLA Cold Brew</p>
+
+          <img
+            src="/articles/cold-brew-health.jpg"
+            alt="กาแฟสกัดเย็นดำ ไม่ใส่น้ำตาล แคลอรี่ต่ำ คาเฟอีนนุ่มกว่ากาแฟร้อน VeLA"
+            width={1200} height={675}
+            style={{ width: '100%', height: 'auto', borderRadius: 16, margin: '0 0 28px', border: `1px solid ${C.line}` }}
+          />
 
           <p>
             กาแฟสกัดเย็น (cold brew) ได้รับความนิยมขึ้นเรื่อยๆ และคำถามที่เจอบ่อยคือ

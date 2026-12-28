@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: 'Cold Brew Concentrate คืออะไร? หัวเชื้อกาแฟสกัดเย็น 1 ขวด 8–10 แก้ว',
     description: 'คืออะไร ต่างจากพร้อมดื่มยังไง ชง 1:1 เก็บได้กี่วัน 1 ขวดชงได้ 8–10 แก้ว — อ่านจบชงเป็นทันที',
     url: URL, siteName: 'VeLA Cold Brew', type: 'article', locale: 'th_TH',
-    images: [{ url: `${SITE}/logo.png`, alt: 'VeLA Cold Brew Concentrate' }],
+    images: [{ url: `${SITE}/articles/cold-brew-concentrate.jpg`, width: 1200, height: 675, alt: 'VeLA Cold Brew Concentrate' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -54,7 +54,7 @@ export default function ColdBrewConcentratePage() {
     '@type': 'Article',
     headline: 'Cold Brew Concentrate คืออะไร? หัวเชื้อกาแฟสกัดเย็น ชงยังไง เก็บได้กี่วัน',
     description: 'ทุกเรื่องหัวเชื้อกาแฟสกัดเย็น — คืออะไร ต่างจากพร้อมดื่ม ชงสัดส่วนเท่าไหร่ เก็บได้กี่วัน',
-    image: [`${SITE}/logo.png`],
+    image: [`${SITE}/articles/cold-brew-concentrate.jpg`],
     inLanguage: 'th-TH',
     datePublished: UPDATED,
     dateModified: UPDATED,
@@ -100,9 +100,16 @@ export default function ColdBrewConcentratePage() {
           <h1 style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.3, margin: '0 0 12px' }}>
             Cold Brew Concentrate คืออะไร? หัวเชื้อกาแฟสกัดเย็น ฉบับเข้าใจง่าย
           </h1>
-          <p style={{ color: C.muted, fontSize: 14, marginBottom: 28 }}>
+          <p style={{ color: C.muted, fontSize: 14, marginBottom: 16 }}>
             อัปเดตล่าสุด 24 กันยายน 2026 · โดย VeLA Cold Brew
           </p>
+
+          <img
+            src="/articles/cold-brew-concentrate.jpg"
+            alt="หัวเชื้อกาแฟสกัดเย็นเข้มข้น cold brew concentrate VeLA กำลังเทผสมน้ำและน้ำแข็ง"
+            width={1200} height={675}
+            style={{ width: '100%', height: 'auto', borderRadius: 16, margin: '0 0 28px', border: `1px solid ${C.line}` }}
+          />
 
           <p>
             ถ้าเคยเห็นคำว่า <strong>“cold brew concentrate”</strong> หรือ <strong>“หัวเชื้อกาแฟสกัดเย็น”</strong> แล้วสงสัยว่ามันคืออะไร

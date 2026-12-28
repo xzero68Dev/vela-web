@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: '7 สูตรเมนูกาแฟสกัดเย็น ทำเองที่บ้าน ง่ายใน 5 นาที',
     description: 'อเมริกาโน่ ลาเต้ น้ำผึ้ง ส้ม โกโก้ Dirty Cookie — สัดส่วนชงง่าย ไม่ต้องมีเครื่องชง',
     url: URL, siteName: 'VeLA Cold Brew', type: 'article', locale: 'th_TH',
-    images: [{ url: `${SITE}/logo.png`, alt: 'เมนูกาแฟสกัดเย็น VeLA' }],
+    images: [{ url: `${SITE}/articles/cold-brew-recipes.jpg`, width: 1200, height: 675, alt: 'เมนูกาแฟสกัดเย็น VeLA' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -65,7 +65,7 @@ export default function ColdBrewRecipesPage() {
     '@type': 'Article',
     headline: '7 สูตรเมนูกาแฟสกัดเย็น ทำเองที่บ้าน ง่ายๆ จากหัวเชื้อ (Cold Brew)',
     description: 'รวมสูตรเมนูกาแฟสกัดเย็นทำเองที่บ้านจากหัวเชื้อ cold brew พร้อมสัดส่วนชงง่าย',
-    image: [`${SITE}/logo.png`],
+    image: [`${SITE}/articles/cold-brew-recipes.jpg`],
     inLanguage: 'th-TH',
     datePublished: UPDATED,
     dateModified: UPDATED,
@@ -111,9 +111,16 @@ export default function ColdBrewRecipesPage() {
           <h1 style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.3, margin: '0 0 12px' }}>
             7 สูตรเมนูกาแฟสกัดเย็น ทำเองที่บ้าน ง่ายๆ จากหัวเชื้อ
           </h1>
-          <p style={{ color: C.muted, fontSize: 14, marginBottom: 28 }}>
+          <p style={{ color: C.muted, fontSize: 14, marginBottom: 16 }}>
             อัปเดตล่าสุด 30 พฤศจิกายน 2026 · โดย VeLA Cold Brew
           </p>
+
+          <img
+            src="/articles/cold-brew-recipes.jpg"
+            alt="เมนูกาแฟสกัดเย็นทำเองที่บ้านจากหัวเชื้อ cold brew — อเมริกาโน่เย็น ลาเต้ และหัวเชื้อเข้มข้น VeLA"
+            width={1200} height={675}
+            style={{ width: '100%', height: 'auto', borderRadius: 16, margin: '0 0 28px', border: `1px solid ${C.line}` }}
+          />
 
           <p>
             ข้อดีของ <strong>หัวเชื้อกาแฟสกัดเย็น (cold brew concentrate)</strong> คือชงเมนูคาเฟ่ที่บ้านได้ง่ายมาก

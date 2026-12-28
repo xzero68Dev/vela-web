@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: 'กาแฟดำไม่มีน้ำตาล กับการคุมน้ำหนัก — ดื่มยังไงให้พอดี',
     description: 'แคลอรี่ต่ำ · อะไรทำให้แคลพุ่ง · ดื่มแค่ไหนพอดี · เมนูคุมแคลทำเอง',
     url: URL, siteName: 'VeLA Cold Brew', type: 'article', locale: 'th_TH',
-    images: [{ url: `${SITE}/logo.png`, alt: 'VeLA Cold Brew' }],
+    images: [{ url: `${SITE}/articles/cold-brew-diet.jpg`, width: 1200, height: 675, alt: 'VeLA Cold Brew' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -38,7 +38,7 @@ export default function ColdBrewDietPage() {
     '@context': 'https://schema.org', '@type': 'Article',
     headline: 'กาแฟดำไม่มีน้ำตาล กับการคุมน้ำหนัก — สายเฮลตี้ดื่มยังไงให้พอดี',
     description: 'กาแฟสกัดเย็นดำไม่มีน้ำตาล แคลอรี่ต่ำ ตัวเลือกของสายคุมน้ำหนัก — อะไรทำให้แคลพุ่ง และดื่มยังไงให้พอดี',
-    image: [`${SITE}/logo.png`], inLanguage: 'th-TH',
+    image: [`${SITE}/articles/cold-brew-diet.jpg`], inLanguage: 'th-TH',
     datePublished: UPDATED, dateModified: UPDATED,
     author: { '@type': 'Organization', name: 'VeLA Cold Brew', url: SITE },
     publisher: { '@id': `${SITE}/#organization` }, mainEntityOfPage: URL,
@@ -71,7 +71,14 @@ export default function ColdBrewDietPage() {
           <h1 style={{ fontSize: 30, fontWeight: 800, lineHeight: 1.3, margin: '0 0 12px' }}>
             กาแฟดำไม่มีน้ำตาล กับการคุมน้ำหนัก — สายเฮลตี้ดื่มยังไงให้พอดี
           </h1>
-          <p style={{ color: C.muted, fontSize: 14, marginBottom: 28 }}>อัปเดตล่าสุด 22 ธันวาคม 2026 · โดย VeLA Cold Brew</p>
+          <p style={{ color: C.muted, fontSize: 14, marginBottom: 16 }}>อัปเดตล่าสุด 22 ธันวาคม 2026 · โดย VeLA Cold Brew</p>
+
+          <img
+            src="/articles/cold-brew-diet.jpg"
+            alt="กาแฟดำสกัดเย็น ไม่ใส่น้ำตาล ไม่ใส่นม แคลอรี่ต่ำ สำหรับสายคุมน้ำหนัก VeLA cold brew"
+            width={1200} height={675}
+            style={{ width: '100%', height: 'auto', borderRadius: 16, margin: '0 0 28px', border: `1px solid ${C.line}` }}
+          />
 
           <p>
             สำหรับสายคุมน้ำหนักที่อยากได้เครื่องดื่มมีรสชาติแต่ไม่อยากเพิ่มแคลอรี่
