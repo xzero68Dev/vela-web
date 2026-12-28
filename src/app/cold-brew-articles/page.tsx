@@ -40,6 +40,7 @@ const RECIPES: Article[] = [
   { href: '/dirty-cookie-cold-brew', emoji: '🍪', title: 'Dirty Cookie Cold Brew (มีคลิป)', desc: 'โคลด์บรูท็อปโคลด์โฟมนมคุกกี้แอนด์ครีม ทำเองใน 5 นาที' },
   { href: '/apple-cold-brew', emoji: '🍎', title: 'Apple Cold Brew น้ำแอปเปิ้ลแยกชั้น', desc: 'กาแฟสกัดเย็นน้ำแอปเปิ้ลแยกชั้นสวย ท็อปโคลด์โฟมอบเชย เมนูเทศกาล' },
   { href: '/kinako-cold-brew', emoji: '🫘', title: 'Kinako Cold Brew นมถั่วเหลืองคั่ว', desc: 'กาแฟสกัดเย็นกับนมผงถั่วเหลืองคั่ว (คินาโกะ) หอมถั่ว ท็อปโฟมนุ่ม' },
+  { href: '/salted-caramel-shaken-cold-brew', emoji: '🧂', title: 'Salted Caramel Shaken Cold Brew', desc: 'กาแฟสกัดเย็นรส Honey เขย่ากับคาราเมล + เกลือจนฟองนุ่ม หวานเค็มกลมกล่อม' },
 ]
 
 const ALL = [...GUIDES, ...RECIPES]

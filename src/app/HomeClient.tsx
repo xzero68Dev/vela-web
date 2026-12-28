@@ -551,6 +551,7 @@ export default function HomeClient() {
               { href: '/dirty-cookie-cold-brew', emoji: '🍪', title: 'Dirty Cookie Cold Brew (มีคลิป)' },
               { href: '/apple-cold-brew',        emoji: '🍎', title: 'Apple Cold Brew น้ำแอปเปิ้ลแยกชั้น' },
               { href: '/kinako-cold-brew',       emoji: '🫘', title: 'Kinako Cold Brew นมถั่วเหลืองคั่ว' },
+              { href: '/salted-caramel-shaken-cold-brew', emoji: '🧂', title: 'Salted Caramel Shaken คาราเมลเค็ม' },
             ].map(a => (
               <Link key={a.href} href={a.href}
                 className="rounded-2xl border-2 p-4 transition-all hover:shadow-md active:scale-[0.99]"
