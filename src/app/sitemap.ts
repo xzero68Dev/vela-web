@@ -21,6 +21,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE}/cold-brew-diet`,         lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${SITE}/dirty-cookie-cold-brew`, lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${SITE}/apple-cold-brew`,        lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
+    { url: `${SITE}/kinako-cold-brew`,       lastModified: now, changeFrequency: 'weekly',  priority: 0.9 },
     { url: `${SITE}/leaderboard`,            lastModified: now, changeFrequency: 'daily',   priority: 0.7 },
     { url: `${SITE}/referral`,               lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
   ]

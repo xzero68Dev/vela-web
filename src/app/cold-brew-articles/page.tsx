@@ -39,6 +39,7 @@ const RECIPES: Article[] = [
   { href: '/cold-brew-recipes', emoji: '🧋', title: 'รวมเมนูกาแฟสกัดเย็นทำเองที่บ้าน', desc: '7 สูตรเมนูกาแฟสกัดเย็นทำง่ายใน 5 นาที จากหัวเชื้อ VeLA' },
   { href: '/dirty-cookie-cold-brew', emoji: '🍪', title: 'Dirty Cookie Cold Brew (มีคลิป)', desc: 'โคลด์บรูท็อปโคลด์โฟมนมคุกกี้แอนด์ครีม ทำเองใน 5 นาที' },
   { href: '/apple-cold-brew', emoji: '🍎', title: 'Apple Cold Brew น้ำแอปเปิ้ลแยกชั้น', desc: 'กาแฟสกัดเย็นน้ำแอปเปิ้ลแยกชั้นสวย ท็อปโคลด์โฟมอบเชย เมนูเทศกาล' },
+  { href: '/kinako-cold-brew', emoji: '🫘', title: 'Kinako Cold Brew นมถั่วเหลืองคั่ว', desc: 'กาแฟสกัดเย็นกับนมผงถั่วเหลืองคั่ว (คินาโกะ) หอมถั่ว ท็อปโฟมนุ่ม' },
 ]
 
 const ALL = [...GUIDES, ...RECIPES]
