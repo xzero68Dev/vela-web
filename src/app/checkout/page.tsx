@@ -192,7 +192,7 @@ function CheckoutForm() {
 
   // ราคาเต็ม (anchor ก่อนลด) ต่อชิ้น — ใช้ price_original ถ้ามี/สูงกว่าราคาขาย, ไม่งั้นถอยกลับคำนวณจากราคาขาย ÷ 0.7
   // (กันเคสตะกร้าเก่าที่ไม่มี price_original → บรรทัดส่วนลดจะได้ไม่หาย) · ทุกสินค้าตั้งราคาแบบลด 30%
-  const unitFull = (p: number, po?: number) => (po && po > p) ? po : Math.round(p / 0.7)
+  const unitFull = (p: number, po?: number) => (po && po > p) ? po : (campaign ? p : Math.round(p / 0.7))
   const fullSubtotal = cart.reduce((s, i) => s + unitFull(i.price, i.price_original) * i.qty, 0)
 
   // โปร GWP (ของแถม) — คำนวณเพื่อแสดงผลเท่านั้น (ของแถมจริงตัดสินที่ backend ตอนสั่ง)
