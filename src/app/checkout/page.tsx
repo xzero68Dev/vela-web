@@ -49,6 +49,7 @@ const CARRIERS: { id: CarrierId; name: string; sub: string; logo: React.ReactNod
 function CheckoutForm() {
   const searchParams = useSearchParams()
   const router       = useRouter()
+  const campaign     = searchParams.get('campaign') || ''   // กิจกรรม เช่น 'velamove2027' — backend คุมราคา/โควตา
 
   const [cart,       setCart]       = useState<CartItem[]>([])
   const { user, updateProfile } = useAuth()
@@ -161,12 +162,13 @@ function CheckoutForm() {
   const [vipPct, setVipPct] = useState(0)   // ส่วนลด VIP ต่อคน (ตั้งในหน้าจัดการลูกค้า)
   const [carrier, setCarrier] = useState<CarrierId>('thailand_post')  // ขนส่งที่ลูกค้าเลือก
   const [promos, setPromos] = useState<Promotion[]>([])   // โปร GWP จาก backend (แสดงผล)
-  useEffect(() => { fetchActivePromotions(API, 'web').then(setPromos) }, [])
+  useEffect(() => { if (!campaign) fetchActivePromotions(API, 'web').then(setPromos) }, [])
 
   // เช็คส่วนลดลูกค้าใหม่ + VIP จาก backend
   // นโยบายใหม่ (27/07): guest ได้ส่วนลดด้วย — เช็คจาก "เบอร์ที่กรอกในฟอร์ม" ถ้ายังไม่ล็อกอิน
   const eligPhone = (user?.phone || form.phone || '').replace(/\D/g, '')
   useEffect(() => {
+    if (campaign) { setFirstOrderDiscount(false); setVipPct(0); return }  // กิจกรรมไม่ลดซ้ำ/ไม่ VIP
     if (eligPhone.length < 9 || eligPhone.length > 10) {
       setFirstOrderDiscount(false); setVipPct(0)
       return
@@ -267,6 +269,7 @@ function CheckoutForm() {
           preferred_carrier:    carrier,   // ขนส่งที่ลูกค้าเลือก
           line_user_id:         user?.line_user_id || undefined,  // ส่งแจ้งเตือนรับออเดอร์ทาง LINE
           account_phone:        user?.phone || undefined,          // เบอร์บัญชีคนสั่ง (LINE/OTP) — ผูกแต้ม
+          campaign:             campaign || undefined,              // กิจกรรม VeLAMove — backend คุมราคา/โควตา
           oppref:               getOppref() || undefined,          // ChatGPT Ads click id (cookie __oppref)
           obref:                getObref() || undefined,           // ChatGPT Ads click id ระยะยาว (cookie __obref)
           ...getUtm(),  // utm_source, utm_medium, utm_campaign, utm_content, utm_term, referrer, landing_page
