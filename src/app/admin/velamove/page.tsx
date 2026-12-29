@@ -21,6 +21,7 @@ export default function AdminVelaMove() {
   const [rows, setRows] = useState<Entry[]>([])
   const [loading, setLoading] = useState(false)
   const [draft, setDraft] = useState<Record<string, { views: string; final: boolean; shot: string }>>({})
+  const [refreshMsg, setRefreshMsg] = useState('')
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -53,6 +54,16 @@ export default function AdminVelaMove() {
     setDraft(p => ({ ...p, [id]: { views: '', final: false, shot: '' } }))
     load()
   }
+  const refreshAuto = async () => {
+    setRefreshMsg('กำลังดึงยอดจาก TikTok…')
+    try {
+      const res = await fetch(`${API}/admin/velamove/refresh-views`, { method: 'POST', headers: adminHeaders() })
+      if (onAdminUnauthorized(res)) return
+      const d = await res.json().catch(() => ({}))
+      setRefreshMsg(`อัปเดต ${d.updated ?? 0} · อ่านไม่ได้ ${d.failed ?? 0} / ทั้งหมด ${d.total ?? 0}`)
+      load()
+    } catch { setRefreshMsg('ดึงไม่สำเร็จ') }
+  }
   const exportCsv = async () => {
     const res = await fetch(`${API}/admin/velamove/export.csv`, { headers: adminHeaders() })
     if (onAdminUnauthorized(res)) return
@@ -76,8 +87,10 @@ export default function AdminVelaMove() {
           }}>{l}</button>
         ))}
         <button onClick={load} style={ghost}>รีเฟรช</button>
-        <button onClick={exportCsv} style={{ ...ghost, marginLeft: 'auto' }}>⬇ Export CSV</button>
+        <button onClick={refreshAuto} style={{ ...ghost, marginLeft: 'auto' }}>↻ ดึงยอดอัตโนมัติ</button>
+        <button onClick={exportCsv} style={ghost}>⬇ Export CSV</button>
       </div>
+      {refreshMsg && <p style={{ fontSize: 12, color: C.muted, margin: '0 0 10px' }}>{refreshMsg}</p>}
 
       {loading && <p style={{ color: C.muted }}>กำลังโหลด…</p>}
       {!loading && rows.length === 0 && <p style={{ color: C.muted }}>ไม่มีรายการ</p>}
